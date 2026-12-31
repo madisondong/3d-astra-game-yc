@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Proofing room</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0c1117;
+      color: #fff;
+      font: 16px system-ui;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    a {
+      color: inherit;
+    }
+    div {
+      position: relative;
+    }
+    img {
+      width: 100%;
+      display: block;
+    }
+    span {
+      position: absolute;
+      bottom: 0.1em;
+      right: 0.1em;
+      font-size: 13px;
+      background: #091325b5;
+      padding: 0.12em 0.4em;
+    }
+    output {
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: black;
+      z-index: 10;
+    }
+  </style>
+  <main></main>
+  <output></output>
+  <script type="module" src="/src/studio.ts"></script>
+</html>

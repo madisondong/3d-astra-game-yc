@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101419" />
+    <meta
+      name="description"
+      content="Draw a mark in gold, then turn back time in a city that prints itself. An interactive, impossible printworks in Three.js."
+    />
+    <meta property="og:title" content="Escher Universe" />
+    <meta
+      property="og:description"
+      content="One gold stroke. Three directions of gravity. An 80-second journey through a city that prints itself."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://escher-universe.phamdinhdong02.chatgpt.site/press-hall.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="The impossible print hall with its looping staircase, flywheel and engraved paper."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Escher Universe</title>
+    <link rel="icon" href="/src/seal.svg?inline" type="image/svg+xml" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #101419;
+        color: #fff5df;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="playIcon" viewBox="0 0 24 24">
+          <path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke-width="1.1" />
+        </symbol>
+        <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3" /></symbol>
+        <symbol id="muteIcon" viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 4V5L7 9Zm13 1 5 5m-5 0 5-5" />
+        </symbol>
+        <symbol id="soundIcon" viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 4V5L7 9Zm13-1a6 6 0 0 1 0 8m2.8-11a10 10 0 0 1 0 14" />
+        </symbol>
+        <symbol id="expandIcon" viewBox="0 0 24 24">
+          <path d="M3.5 9V4h5.6m5.8 0h5.6v5m0 6v5h-5.6m-5.8 0H3.5v-5" />
+        </symbol>
+        <symbol id="contractIcon" viewBox="0 0 24 24">
+          <path d="M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3" />
+        </symbol>
+        <symbol id="infoIcon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.3" />
+          <circle cx="12" cy="7.5" r=".57" fill="currentColor" />
+          <path d="M10.4 11h1.7v6m-1.9 0H14" />
+        </symbol>
+        <symbol id="printIcon" viewBox="0 0 24 24">
+          <path d="M7 3H3v18h18v-4M10 3h11v11M5 15l4.5-4.5 3.3 3.3 4-4M10 3 3 10" />
+          <circle cx="15.7" cy="6.7" r="1" />
+        </symbol>
+        <symbol id="penIcon" viewBox="0 0 24 24">
+          <path
+            d="M8 13C12 7 19 1 21.5 2.5S17 12 11 16Zm0 0c-6-.2-2.5 6-6 8 5.6.7 9.7-1.5 9-5M6 19l1-1.2"
+          />
+        </symbol>
+        <symbol id="backIcon" viewBox="0 0 24 24"><path d="m12 6-8 6 8 6zm9 0-8 6 8 6z" /></symbol>
+        <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="ticksIcon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16" /></symbol>
+      </defs>
+    </svg>
+    <noscript>Enable JavaScript to play Escher Universe.</noscript>
+    <main id="theatre">
+      <div id="art">
+        <canvas
+          id="hall"
+          aria-label="An animated printworks. Drag left or right to turn time, or press Space to pause."
+        ></canvas>
+        <div id="loading">
+          <img src="/src/seal.svg?inline" alt="" width="64" height="64" /><span>Escher Universe</span>
+        </div>
+        <p role="status" id="fallback" hidden></p>
+      </div>
+      <header class="chrome">
+        <div class="brand">
+          <img src="/src/seal.svg?inline" alt="" width="36" height="36" />
+          <h1>Escher Universe</h1>
+        </div>
+        <div class="tools">
+          <button
+            class="icon"
+            id="sound"
+            title="Turn sound on (M)"
+            aria-label="Turn sound on"
+            aria-pressed="false"
+          >
+            <svg><use href="#muteIcon" /></svg>
+          </button>
+          <button class="icon" id="info" title="About and controls (I)" aria-label="About and controls">
+            <svg><use href="#infoIcon" /></svg>
+          </button>
+          <button class="icon" id="fullscreen" title="Enter fullscreen (F)" aria-label="Enter fullscreen">
+            <svg><use href="#expandIcon" /></svg>
+          </button>
+        </div>
+      </header>
+      <footer id="transport" class="chrome">
+        <div class="actions">
+          <button id="draw" class="action" title="Draw one gold stroke (D)">
+            <svg><use href="#penIcon" /></svg><span>Draw in gold</span>
+          </button>
+          <button id="edition" class="action" title="View and save your finished print (S)">
+            <svg><use href="#printIcon" /></svg><span>Save print</span>
+          </button>
+        </div>
+        <div class="controls">
+          <button id="play" class="icon" aria-label="Pause" title="Pause (Space)">
+            <svg><use href="#pauseIcon" /></svg>
+          </button>
+          <button
+            id="reverse"
+            aria-label="Play backward"
+            aria-pressed="false"
+            title="Play backward (R)"
+            class="icon"
+          >
+            <svg><use href="#backIcon" /></svg>
+          </button>
+          <button id="chapter" aria-controls="chapters" aria-expanded="false" title="Choose a chapter">
+            <svg><use href="#ticksIcon" /></svg><span>The press hall</span>
+          </button>
+          <div id="progress">
+            <input
+              id="time"
+              type="range"
+              min="0"
+              max="79.999"
+              step="0.01"
+              value="0"
+              aria-label="Position in the 80 second loop"
+            />
+            <div id="rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div id="readout"><span id="elapsed">0:00</span><span class="end"> / 1:20</span></div>
+        </div>
+        <nav id="chapters" aria-label="Go to chapter" hidden></nav>
+      </footer>
+      <div id="hint" role="status"></div>
+      <div id="invite" hidden>
+        <span>Draw one stroke on the paper</span><button id="resume">Continue</button>
+      </div>
+      <div id="wheel-zone" class="chrome">
+        <canvas id="dial" aria-label="Drag this wheel in either direction to change time"></canvas
+        ><span id="wheel-caption">Turn the wheel to wind time</span>
+      </div>
+    </main>
+    <dialog id="about" aria-labelledby="about-title">
+      <button class="icon close" aria-label="Close">
+        <svg><use href="#closeIcon" /></svg>
+      </button>
+      <img src="/src/seal.svg?inline" alt="" width="43" height="43" />
+      <h2 id="about-title">Escher Universe</h2>
+      <p class="intro">
+        A city prints itself. Leave a mark in gold and watch the printer across the hall on the next loop.
+      </p>
+      <section class="guide">
+        <p>
+          <strong>Draw</strong> Choose Draw in gold, then trace a single stroke on the torn page with a
+          finger or mouse.
+        </p>
+        <p>
+          <strong>Wind time</strong> Drag the brass rim, swipe across the scene, or use the timeline. Try
+          going backward during the handoff.
+        </p>
+        <p>
+          <strong>Keep a copy</strong> Save print opens your engraving. Your drawing stays on this device
+          for this visit.
+        </p>
+      </section>
+      <p class="keys">
+        <kbd>Space</kbd> Play / pause <kbd>R</kbd> Reverse <kbd>M</kbd> Sound
+        <kbd>1–5</kbd> Chapters<br /><kbd>D</kbd> Draw <kbd>S</kbd> Save <kbd>H</kbd> Hide controls
+      </p>
+      <p class="note">
+        An original Three.js scene inspired by the spatial puzzles of M. C. Escher’s <em>Waterfall</em>,
+        <em>Relativity</em>, <em>Ascending and Descending</em> and <em>Print Gallery</em>.
+      </p>
+    </dialog>
+    <dialog id="proof" aria-labelledby="proof-title">
+      <button class="icon close" aria-label="Close print preview">
+        <svg><use href="#closeIcon" /></svg>
+      </button>
+      <h2 id="proof-title">Your impression</h2>
+      <div id="paperFrame">
+        <p id="printing" role="status">Pulling your print…</p>
+        <img id="print-preview" alt="The finished etching, signed with your gold brushstroke." hidden />
+      </div>
+      <div class="proof-actions">
+        <button class="action" id="redraw">Draw again</button
+        ><a id="download" class="action" download="Escher-Universe.png" hidden>Save PNG</a>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

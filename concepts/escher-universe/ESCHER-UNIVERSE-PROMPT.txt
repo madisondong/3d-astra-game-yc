@@ -1,0 +1,22 @@
+Build Escher Universe, an interactive 3D scene in Three.js and TypeScript about a city that prints itself. The player is a printmaker. They draw one gold brushstroke on a sheet of paper. Eighty seconds later, they discover who has been drawing on the other side of the hall.
+
+Take the spatial ideas behind M. C. Escher’s Waterfall, Relativity, Ascending and Descending, and Print Gallery and invent one working print shop where each paradox makes the next one possible. Tell the story in one continuous, reversible camera move, without dialogue.
+
+0–20 seconds — The press hall
+Open high on a shadowed balcony. On the right, a huge brass flywheel turns against a white circular skylight. On the left, four pale stone stairways form a square around a bottomless shaft. Black ink pours from a raised channel onto the wheel. Follow one silver bubble as the ink runs downhill through the entire channel and arrives back above the wheel. The wheel drives two black steel rollers. A ribbon of ivory paper curls toward us, already bearing an engraving of this very room.
+
+Move down to a curly-haired printer in a saffron apron. Invite the player to draw one stroke in gold on a sheet with its upper-left corner torn away. Preserve the exact shape and timing of the gesture. If the player waits, let the printer draw a slow, sweeping S.
+
+20–55 seconds — The handoff
+Follow the marked sheet across a gap. A second printer stands on the vertical wall to the right. Hold both pairs of shoes in frame as the two printers grip opposite edges of the same sheet. Only when the first printer lets go should the camera roll 90 degrees, bringing the receiver upright. A stool, drying sheets and a loose page falling toward the far wall reveal three different directions of gravity.
+
+Follow a worker carrying a copper plate up all four flights while others walk down past them. Keep a chipped step in view. After climbing the last flight, the worker steps onto that same chip. The marked sheet is waiting under the rollers.
+
+55–80 seconds — The impression
+Look over the first printer’s shoulder as they lift the finished sheet. Fill the frame with it. Inside the engraving, show that same printer from behind, holding a smaller copy of this print. Repeat the torn corner and the player’s gold stroke at every scale. Hold still long enough to recognize the second and third copies. Let the engraved arches along the right edge line up perfectly with the stone arches beyond the paper. Follow the gold stroke through the page until the opening view fills the screen again.
+
+On the next loop, the distant printer repeats the player’s previous stroke, down to the smallest hesitation. Let that gesture reveal who they are.
+
+Give the world the texture of a copperplate engraving. Use fine directional hatching, midnight-blue shadows, warm ivory paper fibers, tarnished brass, wet ink and shafts of dusty daylight. Keep the strongest gold on the player’s mark. Let the sound of the rollers, falling ink and rustling paper shift with the camera.
+
+Build the architecture and moving figures as real 3D geometry. Use forced perspective for the impossible joins and nested render targets for the prints. Drive everything from one reversible clock. Let players drag the brass rim forward or backward, pause, and save their finished print. Test the handoff in reverse, the staircase from its reveal angle, and the loop seam on desktop and mobile. Deliver a working browser build that opens directly into the moving hall.
