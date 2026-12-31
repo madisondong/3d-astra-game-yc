@@ -4,9 +4,10 @@
 !/package-lock.json
 !/tsconfig.json
 !/vite.config.ts
+!/vercel.json
 !/index.html
-!/src/
-!/docs/
+!/src
+!/docs
 /docs/*
 !/docs/dreamer.jpg
 !/docs/press-hall.jpg

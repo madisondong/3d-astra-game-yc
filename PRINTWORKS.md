@@ -2,11 +2,11 @@
 
 [Back to the Dreamer](README.md)
 
-**[Visit the Printworks](https://escher-universe.phamdinhdong02.chatgpt.site/?press)** · [Read the original prompt](concepts/escher-universe/ESCHER-UNIVERSE-PROMPT.txt) · [See the three concept plates](concepts/escher-universe/)
+**[Visit the Printworks](https://3d-astra-game-yc.vercel.app/?press)** · [Read the original prompt](concepts/escher-universe/ESCHER-UNIVERSE-PROMPT.txt) · [See the three concept plates](concepts/escher-universe/)
 
 Draw a single stroke of gold on a torn sheet. A printer standing on a wall takes it across the hall. When the press returns your print, look inside it. Stay for the next lap to find the person who remembers how you moved your hand.
 
-[![The opening of Escher Universe. A flywheel turns under falling ink beside a stairway that climbs back to its beginning.](docs/press-hall.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?press)
+[![The opening of Escher Universe. A flywheel turns under falling ink beside a stairway that climbs back to its beginning.](docs/press-hall.jpg)](https://3d-astra-game-yc.vercel.app/?press)
 
 ## Play
 
@@ -33,14 +33,14 @@ The links below open the live renderer paused at the indicated moment. Press pla
 
 | Time | Detail |
 | --- | --- |
-| [0:08](https://escher-universe.phamdinhdong02.chatgpt.site/?at=8.07) | Follow the silver bubble over the depth change in the ink channel. |
-| [0:26](https://escher-universe.phamdinhdong02.chatgpt.site/?at=26.35) | Watch both pairs of shoes as the printers exchange one sheet. Run it backward. |
-| [0:38](https://escher-universe.phamdinhdong02.chatgpt.site/?at=38) → [0:54](https://escher-universe.phamdinhdong02.chatgpt.site/?at=54) | Find the chip in the stone and follow the copper plate around all four flights. |
-| [1:04](https://escher-universe.phamdinhdong02.chatgpt.site/?at=64.19) | Trace the arch from the print into the stonework on the right. |
-| [1:09](https://escher-universe.phamdinhdong02.chatgpt.site/?at=68.93) | Look for another printer holding a smaller copy of the same print. |
-| [Next lap](https://escher-universe.phamdinhdong02.chatgpt.site/?at=84.78) | See the distant painter demonstrate the default stroke. Play through the seam in one visit to see your own. |
+| [0:08](https://3d-astra-game-yc.vercel.app/?at=8.07) | Follow the silver bubble over the depth change in the ink channel. |
+| [0:26](https://3d-astra-game-yc.vercel.app/?at=26.35) | Watch both pairs of shoes as the printers exchange one sheet. Run it backward. |
+| [0:38](https://3d-astra-game-yc.vercel.app/?at=38) → [0:54](https://3d-astra-game-yc.vercel.app/?at=54) | Find the chip in the stone and follow the copper plate around all four flights. |
+| [1:04](https://3d-astra-game-yc.vercel.app/?at=64.19) | Trace the arch from the print into the stonework on the right. |
+| [1:09](https://3d-astra-game-yc.vercel.app/?at=68.93) | Look for another printer holding a smaller copy of the same print. |
+| [Next lap](https://3d-astra-game-yc.vercel.app/?at=84.78) | See the distant painter demonstrate the default stroke. Play through the seam in one visit to see your own. |
 
-[![Two printers on perpendicular floors exchanging the marked page.](docs/handoff.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?at=26.35)
+[![Two printers on perpendicular floors exchanging the marked page.](docs/handoff.jpg)](https://3d-astra-game-yc.vercel.app/?at=26.35)
 
 ## Run locally
 
@@ -71,7 +71,7 @@ With the development server running, open these local routes.
 
 These diagnostics stay out of the production build.
 
-[![The over-the-shoulder view of the finished impression and a second printer inside it.](docs/the-impression.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?at=64.19)
+[![The over-the-shoulder view of the finished impression and a second printer inside it.](docs/the-impression.jpg)](https://3d-astra-game-yc.vercel.app/?at=64.19)
 
 ## Construction
 

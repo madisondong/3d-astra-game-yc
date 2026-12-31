@@ -1,10 +1,10 @@
 # Escher Universe
 
-**[Explore the city](https://escher-universe.phamdinhdong02.chatgpt.site/)** · [Ride with an ant](https://escher-universe.phamdinhdong02.chatgpt.site/?view=loop&follow) · [Enter the second sky](https://escher-universe.phamdinhdong02.chatgpt.site/?view=infinity) · [Read the English prompt](concepts/dreamer/PROMPT.txt)
+**[Explore the city](https://3d-astra-game-yc.vercel.app/)** · [Ride with an ant](https://3d-astra-game-yc.vercel.app/?view=loop&follow) · [Enter the second sky](https://3d-astra-game-yc.vercel.app/?view=infinity) · [Read the English prompt](concepts/dreamer/PROMPT.txt)
 
 A city sleeps inside a face. In the palm of its hand, a silver globe reflects the room behind you. The woman in that room is holding a smaller globe.
 
-[![The Dreamer. A carved face, a steep city, a waterwheel and a convex mirror share one orbit above the clouds.](docs/dreamer.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/)
+[![The Dreamer. A carved face, a steep city, a waterwheel and a convex mirror share one orbit above the clouds.](docs/dreamer.jpg)](https://3d-astra-game-yc.vercel.app/)
 
 Choose **Play film** for a continuous 96-second trip with an original score. Or select a detail in the city and take the camera yourself. Drag to orbit, scroll or pinch to zoom, and use Shift-drag or two fingers to pan. The camera stays within a limited arc around the architecture to preserve the impossible joins.
 
@@ -12,27 +12,27 @@ Choose **Play film** for a continuous 96-second trip with an original score. Or 
 
 | Key | View | Try this |
 | --- | --- | --- |
-| 1 | [The Dreamer](https://escher-universe.phamdinhdong02.chatgpt.site/) | Find the little doorway beneath the city. |
-| 2 | [The Hourglass](https://escher-universe.phamdinhdong02.chatgpt.site/?view=time) | Reverse time while the sand is falling. |
-| 3 | [Three Gravities](https://escher-universe.phamdinhdong02.chatgpt.site/?view=gravity) | Turn the world until a traveler on the wall is upright. |
-| 4 | [The Perpetual Mill](https://escher-universe.phamdinhdong02.chatgpt.site/?view=water&follow) | Follow one gold drop all the way back to the lip. |
-| 5 | [One Surface](https://escher-universe.phamdinhdong02.chatgpt.site/?view=loop&follow) | Ride a complete circuit. It takes a second lap to recover your original orientation. |
-| 6 | [The Observer](https://escher-universe.phamdinhdong02.chatgpt.site/?view=mirror) | Orbit the silver sphere, then enter the smaller one in its reflection. |
-| 7 | [The Infinite Pair](https://escher-universe.phamdinhdong02.chatgpt.site/?view=infinity) | Look through the globe between the faces and enter the city again. |
+| 1 | [The Dreamer](https://3d-astra-game-yc.vercel.app/) | Find the little doorway beneath the city. |
+| 2 | [The Hourglass](https://3d-astra-game-yc.vercel.app/?view=time) | Reverse time while the sand is falling. |
+| 3 | [Three Gravities](https://3d-astra-game-yc.vercel.app/?view=gravity) | Turn the world until a traveler on the wall is upright. |
+| 4 | [The Perpetual Mill](https://3d-astra-game-yc.vercel.app/?view=water&follow) | Follow one gold drop all the way back to the lip. |
+| 5 | [One Surface](https://3d-astra-game-yc.vercel.app/?view=loop&follow) | Ride a complete circuit. It takes a second lap to recover your original orientation. |
+| 6 | [The Observer](https://3d-astra-game-yc.vercel.app/?view=mirror) | Orbit the silver sphere, then enter the smaller one in its reflection. |
+| 7 | [The Infinite Pair](https://3d-astra-game-yc.vercel.app/?view=infinity) | Look through the globe between the faces and enter the city again. |
 
-[![The Infinite Pair. Two faces wind out of a continuous ribbon around a planet containing the city.](docs/infinity.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?view=infinity)
+[![The Infinite Pair. Two faces wind out of a continuous ribbon around a planet containing the city.](docs/infinity.jpg)](https://3d-astra-game-yc.vercel.app/?view=infinity)
 
 The scene selector and arrow buttons work on touch screens. **Space** starts or pauses the film. Drag the timeline to seek or the artwork to take over the camera. **P** freezes motion, **R** reverses time and **M** toggles sound. **H** hides the controls, **S** saves a clean PNG, **F** toggles fullscreen where available, **I** opens the guide and **Home** returns to the opening view. The site opens quietly and respects reduced motion.
 
-The doorway and the guide lead to [the original Printworks](https://escher-universe.phamdinhdong02.chatgpt.site/?press), where you can draw in gold and find your gesture again on the next lap. Its [instructions and construction notes](PRINTWORKS.md) are preserved with the original concept paintings.
+The doorway and the guide lead to [the original Printworks](https://3d-astra-game-yc.vercel.app/?press), where you can draw in gold and find your gesture again on the next lap. Its [instructions and construction notes](PRINTWORKS.md) are preserved with the original concept paintings.
 
 ## Inside the film
 
-| [Three gravities at 0:22](https://escher-universe.phamdinhdong02.chatgpt.site/?film=22.4&pause&clean) | [The apparent climb at 0:33](https://escher-universe.phamdinhdong02.chatgpt.site/?film=33.4&pause&clean) |
+| [Three gravities at 0:22](https://3d-astra-game-yc.vercel.app/?film=22.4&pause&clean) | [The apparent climb at 0:33](https://3d-astra-game-yc.vercel.app/?film=33.4&pause&clean) |
 | --- | --- |
-| [![Walkers on perpendicular treads](docs/gravity.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=22.4&pause&clean) | [![The zigzag aqueduct powers a brass wheel](docs/tide.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=33.4&pause&clean) |
-| [A six-legged close-up at 0:51](https://escher-universe.phamdinhdong02.chatgpt.site/?film=50.84&pause&clean) | [The reflected rotunda at 1:03](https://escher-universe.phamdinhdong02.chatgpt.site/?film=62.9&pause&clean) |
-| [![A jointed copper ant on a metal lattice](docs/ant.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=50.84&pause&clean) | [![The printmaker reflected in a silver sphere](docs/mirror.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=62.9&pause&clean) |
+| [![Walkers on perpendicular treads](docs/gravity.jpg)](https://3d-astra-game-yc.vercel.app/?film=22.4&pause&clean) | [![The zigzag aqueduct powers a brass wheel](docs/tide.jpg)](https://3d-astra-game-yc.vercel.app/?film=33.4&pause&clean) |
+| [A six-legged close-up at 0:51](https://3d-astra-game-yc.vercel.app/?film=50.84&pause&clean) | [The reflected rotunda at 1:03](https://3d-astra-game-yc.vercel.app/?film=62.9&pause&clean) |
+| [![A jointed copper ant on a metal lattice](docs/ant.jpg)](https://3d-astra-game-yc.vercel.app/?film=50.84&pause&clean) | [![The printmaker reflected in a silver sphere](docs/mirror.jpg)](https://3d-astra-game-yc.vercel.app/?film=62.9&pause&clean) |
 
 Every image here is a frame from the Three.js renderer. The links open the live scene at that instant. Tap the image in the player or press **H** to bring back the controls.
 
