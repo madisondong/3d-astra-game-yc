@@ -8,7 +8,17 @@ import { people, footFrame } from '../src/dream/walk.ts'
 import { passages, pitchOf } from '../src/dream/plan.ts'
 import { flight } from '../src/dream/masonry.ts'
 import { race, drop, camber, hydraulic, vanishing, dropAt, millPeriod } from '../src/dream/course.ts'
-import { length, walkFrame, railPosition, width, travel, track, weave } from '../src/dream/knot.ts'
+import { eclipsePosition, moonRadius } from '../src/dream/cosmos.ts'
+import {
+  ribbonOrigin,
+  length,
+  walkFrame,
+  railPosition,
+  width,
+  travel,
+  track,
+  weave,
+} from '../src/dream/knot.ts'
 import { bridge, foot, summit, spiralPoint } from '../src/dream/coil.ts'
 import { Pilot } from '../src/dream/pilot.ts'
 import { shotAt, view, ride, TOUR, indexAt, preset, cityTime } from '../src/dream/voyage.ts'
@@ -347,5 +357,38 @@ test('Leaving the inverted stairs and docking with the city have no final camera
     p.step(0.001)
     view(camera, p.frame, p.aspect)
     assert.ok(camera.position.distanceTo(before) < 0.1)
+  }
+})
+
+test('The complete moon and both edges of the strip stay in frame as the opening camera sways', () => {
+  const camera = eye()
+  const edges = Array.from({ length: 112 }, (_, i) => walkFrame((i * length) / 112)).flatMap(
+    ({ p, across }) =>
+      [-1, 1].map((s) =>
+        p
+          .clone()
+          .add(ribbonOrigin)
+          .addScaledVector(across, (width + 6) * s),
+      ),
+  )
+  const pos = v()
+  for (const ratio of [
+    0.37, 0.46, 0.55, 0.625, 0.73, 0.86, 0.9, 1, 1.1, 1.2, 1.26, 1.31, 1.42, 1.55, 1.78, 2.25,
+  ]) {
+    const p = new Pilot()
+    p.resize(ratio)
+    const moon = eclipsePosition(ratio)
+    for (let tick = 0; tick < 480; tick++) {
+      p.step(0.5)
+      view(camera, p.frame, ratio)
+      // Half the apparent diameter, measured from the ray through the centre
+      // to the tangent to the sphere in each principal camera plane.
+      const c = pos.copy(moon).applyMatrix4(camera.matrixWorldInverse)
+      const edge = (axis, focal) =>
+        Math.tan(Math.atan2(axis, -c.z) + Math.asin(moonRadius / Math.hypot(axis, c.z))) * focal
+      assert.ok(edge(c.x, camera.projectionMatrix.elements[0]) < 0.98)
+      assert.ok(edge(c.y, camera.projectionMatrix.elements[5]) < 0.98)
+      for (const x of edges) assert.ok(pos.copy(x).project(camera).x > -0.98)
+    }
   }
 })

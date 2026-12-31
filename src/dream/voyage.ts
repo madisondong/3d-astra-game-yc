@@ -102,10 +102,13 @@ const home = [
 function lens(table: number[][], t: number, aspect: number, night = false): View {
   const value = (column: number) => section(table, t, column)
   const narrow = ease(aspect, 1.1, 0.6)
-  const range = Math.max(value(4), (value(9) * (1 + 0.05 * narrow)) / aspect)
+  // Near-square windows need room for the lattice to pass the edge as
+  // the opening camera sways. Keep the close-ups at their intended scale.
+  const inset = night ? 0 : ease(value(9), 1060, 1420) * ease(aspect, 1.43, 1.22) * ease(aspect, 0.51, 0.84)
+  const range = Math.max(value(4), (value(9) * (1 + 0.05 * narrow + 0.087 * inset)) / aspect)
   const lift = night ? 0 : ease(range, 1400, 2570) * ease(1 / aspect, 1.03, 1.73) * 355
   return {
-    target: v(value(1) - lift * 0.043, value(2) - lift, value(3)),
+    target: v(value(1) - lift * 0.043 - 16 * inset, value(2) - lift, value(3)),
     range,
     yaw: value(5) * R,
     pitch: value(6) * R,

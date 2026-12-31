@@ -15,6 +15,7 @@ import { cosmos } from './cosmos.ts'
 import { infinity } from './ribbons.ts'
 import { face, coronet } from './portrait.ts'
 
+import { ease } from '../space.ts'
 import { hero, view, type View } from './voyage.ts'
 export async function dreaming(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
@@ -23,6 +24,8 @@ export async function dreaming(canvas: HTMLCanvasElement) {
     alpha: false,
     powerPreference: 'high-performance',
   })
+  // A desktop side panel can be narrower than a phone in landscape.
+  const compact = matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 700
   const kit = await atelier(stoneUrl, skyUrl)
   const arch = new T.Scene()
   face(arch, kit)
@@ -35,12 +38,12 @@ export async function dreaming(canvas: HTMLCanvasElement) {
   const pilgrims = walkers(scene, kit)
   const knot = mobius(arch, scene, kit)
   const base = keel(arch, scene, kit)
-  const disposeShadow = expose(renderer, arch, kit, innerWidth < 620)
+  const disposeShadow = expose(renderer, arch, kit, compact)
   scene.add(arch)
   const orbits = cosmos(scene, kit)
-  const mirror = speculum(scene, kit, renderer, innerWidth < 640)
+  const mirror = speculum(scene, kit, renderer, compact)
   const camera = new T.PerspectiveCamera((2 * Math.atan(0.5 / 2.08) * 180) / Math.PI, 1, 3, 16000)
-  const film = cinema(renderer, innerWidth < 640)
+  const film = cinema(renderer, compact)
   let ratio = 1,
     height = 1,
     animationTime = 0
@@ -51,9 +54,9 @@ export async function dreaming(canvas: HTMLCanvasElement) {
     film.resize(w, h)
   }
   const portalEye = camera.clone()
-  const picture = new T.WebGLRenderTarget(innerWidth < 640 ? 380 : 720, innerWidth < 640 ? 380 : 720)
+  const picture = new T.WebGLRenderTarget(compact ? 380 : 720, compact ? 380 : 720)
   const reveal = () => {
-    const spiral = infinity(renderer, kit, picture.texture, innerWidth < 640)
+    const spiral = infinity(renderer, kit, picture.texture, compact)
     const spin = cosmos(spiral.scene, spiral.kit, true)
     return { ...spiral, spin }
   }
@@ -81,6 +84,7 @@ export async function dreaming(canvas: HTMLCanvasElement) {
         lastPicture = animationTime
         view(portalEye, { ...hero(), range: 1530, yaw: -0.035 + 0.06 * Math.sin(t * 0.2) }, 1)
         water.animate(animationTime, portalEye.position)
+        mirror.detail(0)
         capture(animationTime, false)
         renderer.setRenderTarget(picture)
         renderer.render(scene, portalEye)
@@ -91,6 +95,7 @@ export async function dreaming(canvas: HTMLCanvasElement) {
       renderer.render(twin.scene, camera)
     } else {
       water.animate(t, camera.position)
+      mirror.detail(shot.target.x > 256 ? ease(shot.range, 690, 350) : 0)
       capture(t, shot.target.x > 330 && shot.range < 680)
       renderer.setRenderTarget(film.raw)
       renderer.render(scene, camera)

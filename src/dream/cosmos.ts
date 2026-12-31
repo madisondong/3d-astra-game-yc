@@ -6,7 +6,18 @@ import { type Atelier, brass, gold, METAL, GLOW, utils } from './material.ts'
 const ice: Paint = [0x80f1ff, GLOW],
   warm: Paint = [0xffcd83, GLOW]
 const additive = { blending: T.AdditiveBlending, transparent: true, depthWrite: false }
-const moonRadius = 327
+export const moonRadius = 327
+// Preserve a margin around the complete orbit through the opening sway.
+// The intermediate framing keeps the planet above the temple on tablets.
+export function eclipsePosition(aspect: number, result = v()) {
+  const narrow = ease(aspect, 1.42, 0.51)
+  const shoulder = ease(aspect, 0.65, 1.225) * ease(aspect, 1.57, 1.245)
+  return result.set(
+    1110 - 540 * narrow - 130 * shoulder - 104 * ease(aspect, 0.64, 0.25),
+    1210 + 372 * narrow - 57 * ease(aspect, 0.5, 0.62) * ease(aspect, 0.83, 0.63),
+    -1820 - 385 * shoulder,
+  )
+}
 
 // The very distant painted plate moves only with the direction of the eye.
 // The points in front of it are placed in space so that they drift at
@@ -296,8 +307,7 @@ export function cosmos(scene: T.Scene, kit: Atelier, night = false) {
   return (t: number, aspect: number) => {
     // Give the moon the sky above the city when the frame is tall.
     if (satellite) {
-      const narrow = ease(aspect, 1.42, 0.51)
-      eclipse.set(1110 - 540 * narrow, 1210 + 372 * narrow, -1820)
+      eclipsePosition(aspect, eclipse)
       satellite.position.copy(eclipse)
     }
     spin(t)

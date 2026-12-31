@@ -156,8 +156,26 @@ export function speculum(scene: T.Scene, kit: Atelier, renderer: T.WebGLRenderer
   const house = group(scene, mirrorCentre)
   house.rotation.y = -0.207
   behindObserver(house, kit)
+  // A close-up can fill the frame with a fraction of a cube face.
+  // Render that narrow cone of the static rotunda once at finer resolution
+  // and feather it into the moving reflection in direction space.
+  const height = small ? 960 : 1536
+  const portrait = new T.WebGLRenderTarget(Math.round(height * 1.25), height, {
+    generateMipmaps: true,
+    minFilter: T.LinearMipmapLinearFilter,
+  })
+  const pin = new T.PerspectiveCamera(82, 1.25, 2, 10500)
+  pin.position.copy(mirrorCentre)
+  pin.lookAt(mirrorCentre.clone().add(v(0, 0, 1).applyQuaternion(house.quaternion)))
+  pin.updateMatrixWorld(true)
+  const cone = new T.Matrix4().multiplyMatrices(pin.projectionMatrix, pin.matrixWorldInverse)
   const shader = new T.ShaderMaterial({
-    uniforms: { world: { value: target.texture } },
+    uniforms: {
+      world: { value: target.texture },
+      portrait: { value: null as T.Texture | null },
+      cone: { value: cone },
+      zoom: { value: 0 },
+    },
     vertexShader: `
    varying vec3 P,N;
    void main(){
@@ -168,6 +186,9 @@ export function speculum(scene: T.Scene, kit: Atelier, renderer: T.WebGLRenderer
     fragmentShader: `
    varying vec3 P,N;
    uniform samplerCube world;
+   uniform sampler2D portrait;
+   uniform mat4 cone;
+   uniform float zoom;
    void main(){
     vec3 n=normalize(N);
     vec3 V=normalize(cameraPosition-P);
@@ -176,6 +197,12 @@ export function speculum(scene: T.Scene, kit: Atelier, renderer: T.WebGLRenderer
     // Correct the near reflection at the curving horizon of the room.
     vec3 rd=normalize(R+(.237+.12*max(R.y,0.))*n);
     vec3 c=textureCube(world,rd).rgb;
+    if(zoom>0.){
+      vec4 samplePoint=cone*vec4(rd,0.);
+      vec2 q=samplePoint.xy/max(.01,samplePoint.w);
+      float inside=step(.01,samplePoint.w)*(1.-smoothstep(.78,.98,max(abs(q.x),abs(q.y))));
+      c=mix(c,texture2D(portrait,q*.5+.5).rgb,zoom*inside);
+    }
     float l=dot(c,vec3(.22,.66,.12));
     vec3 chrome=mix(c,vec3(.888,1.018,1.09)*l,.37);
     chrome=(chrome-.25)*1.23+.244;
@@ -205,5 +232,23 @@ export function speculum(scene: T.Scene, kit: Atelier, renderer: T.WebGLRenderer
     house.visible = false
     orb.visible = true
   }
-  return { orb, capture, house, cube, target }
+  function detail(zoom: number) {
+    shader.uniforms.zoom.value = zoom
+    if (zoom <= 0 || shader.uniforms.portrait.value) return
+    const destination = renderer.getRenderTarget()
+    const time = kit.uniforms.tick.value
+    orb.visible = false
+    house.visible = true
+    kit.uniforms.mirrored.value = 1
+    kit.uniforms.tick.value = 0
+    renderer.setRenderTarget(portrait)
+    renderer.render(scene, pin)
+    renderer.setRenderTarget(destination)
+    kit.uniforms.tick.value = time
+    kit.uniforms.mirrored.value = 0
+    house.visible = false
+    orb.visible = true
+    shader.uniforms.portrait.value = portrait.texture
+  }
+  return { orb, capture, detail, house, cube, target }
 }
