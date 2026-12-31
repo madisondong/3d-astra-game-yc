@@ -1,0 +1,12 @@
+# Upload only the inputs to npm run build. Keep local footage and drafts private.
+/*
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vite.config.ts
+!/index.html
+!/src/
+!/docs/
+/docs/*
+!/docs/dreamer.jpg
+!/docs/press-hall.jpg

@@ -24,8 +24,14 @@ export default defineConfig({
           source: readFileSync('docs/press-hall.jpg'),
         })
       },
-      transformIndexHtml: (html) =>
-        html.replace('</body>', '<script type="text/plain" id="licenses">' + licenses + '</script></body>'),
+      transformIndexHtml(html) {
+        const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
+        if (host) {
+          const image = new URL('/dreamer.jpg', 'https://' + host)
+          html = html.replace('content="/dreamer.jpg"', `content="${image.href}"`)
+        }
+        return html.replace('</body>', '<script type="text/plain" id="licenses">' + licenses + '</script></body>')
+      },
     },
   ],
   build: { target: 'es2022' },
