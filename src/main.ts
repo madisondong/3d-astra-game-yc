@@ -1,4 +1,6 @@
 import './style.css'
+import './dream/cosmos.css'
+import { launch } from './dream/explore.ts'
 import { makeEngine, type Engine } from './engine.ts'
 import { PERIOD, clamp } from './space.ts'
 import { brassDial } from './dial.ts'
@@ -33,13 +35,19 @@ function fail(text: string) {
   $('fallback').hidden = false
   $('loading').hidden = true
 }
-try {
-  const engine = makeEngine(canvas)
-  play(engine)
-} catch (e) {
-  console.error(e)
-  fail('The printworks needs WebGL 2. Open this page in a browser with hardware acceleration enabled.')
-}
+const parameters = new URLSearchParams(location.search)
+const visitingPrintworks = parameters.has('press') || parameters.has('at')
+$('cosmos').hidden = visitingPrintworks
+theatre.hidden = !visitingPrintworks
+if (!visitingPrintworks) void launch(parameters)
+else
+  try {
+    const engine = makeEngine(canvas)
+    play(engine)
+  } catch (e) {
+    console.error(e)
+    fail('The printworks needs WebGL 2. Open this page in a browser with hardware acceleration enabled.')
+  }
 
 function play(engine: Engine) {
   const spinDial = brassDial(dial)

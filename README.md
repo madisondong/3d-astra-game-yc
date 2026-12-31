@@ -1,91 +1,66 @@
 # Escher Universe
 
-**[Play Escher Universe](https://escher-universe.phamdinhdong02.chatgpt.site/)** · [Read the master prompt](concepts/escher-universe/ESCHER-UNIVERSE-PROMPT.txt) · [See the three concept plates](concepts/escher-universe/)
+**[Explore the city](https://escher-universe.phamdinhdong02.chatgpt.site/)** · [Ride with an ant](https://escher-universe.phamdinhdong02.chatgpt.site/?view=loop&follow) · [Enter the second sky](https://escher-universe.phamdinhdong02.chatgpt.site/?view=infinity) · [Read the English prompt](concepts/dreamer/PROMPT.txt)
 
-Draw a single stroke of gold on a torn sheet. A printer standing on a wall takes it across the hall. When the press returns your print, look inside it. Stay for the next lap to find the person who remembers how you moved your hand.
+A city sleeps inside a face. In the palm of its hand, a silver globe reflects the room behind you. The woman in that room is holding a smaller globe.
 
-[![The opening of Escher Universe. A flywheel turns under falling ink beside a stairway that climbs back to its beginning.](docs/press-hall.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/)
+[![The Dreamer. A carved face, a steep city, a waterwheel and a convex mirror share one orbit above the clouds.](docs/dreamer.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/)
 
-## Play
+Choose **Play film** for a continuous 96-second trip with an original score. Or select a detail in the city and take the camera yourself. Drag to orbit, scroll or pinch to zoom, and use Shift-drag or two fingers to pan. The camera stays within a limited arc around the architecture to preserve the impossible joins.
 
-The printworks opens directly into an 80-second loop. Select **Draw in gold** to stop at the sheet. Drag once on the paper with a mouse, pen or finger, then release. If you watch without drawing, the printer paints an S. A short pause midway through a stroke makes the next lap especially easy to recognize.
+## Seven views
 
-Drag the flywheel rim in either direction or swipe left and right across the hall. A tall phone has a separate brass dial. **Save print** previews your engraving before saving a PNG. The drawing lives in memory for the current visit.
+| Key | View | Try this |
+| --- | --- | --- |
+| 1 | [The Dreamer](https://escher-universe.phamdinhdong02.chatgpt.site/) | Find the little doorway beneath the city. |
+| 2 | [The Hourglass](https://escher-universe.phamdinhdong02.chatgpt.site/?view=time) | Reverse time while the sand is falling. |
+| 3 | [Three Gravities](https://escher-universe.phamdinhdong02.chatgpt.site/?view=gravity) | Turn the world until a traveler on the wall is upright. |
+| 4 | [The Perpetual Mill](https://escher-universe.phamdinhdong02.chatgpt.site/?view=water&follow) | Follow one gold drop all the way back to the lip. |
+| 5 | [One Surface](https://escher-universe.phamdinhdong02.chatgpt.site/?view=loop&follow) | Ride a complete circuit. It takes a second lap to recover your original orientation. |
+| 6 | [The Observer](https://escher-universe.phamdinhdong02.chatgpt.site/?view=mirror) | Orbit the silver sphere, then enter the smaller one in its reflection. |
+| 7 | [The Infinite Pair](https://escher-universe.phamdinhdong02.chatgpt.site/?view=infinity) | Look through the globe between the faces and enter the city again. |
 
-| Control | Action |
+[![The Infinite Pair. Two faces wind out of a continuous ribbon around a planet containing the city.](docs/infinity.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?view=infinity)
+
+The scene selector and arrow buttons work on touch screens. **Space** starts or pauses the film. Drag the timeline to seek or the artwork to take over the camera. **P** freezes motion, **R** reverses time and **M** toggles sound. **H** hides the controls, **S** saves a clean PNG, **F** toggles fullscreen where available, **I** opens the guide and **Home** returns to the opening view. The site opens quietly and respects reduced motion.
+
+The doorway and the guide lead to [the original Printworks](https://escher-universe.phamdinhdong02.chatgpt.site/?press), where you can draw in gold and find your gesture again on the next lap. Its [instructions and construction notes](PRINTWORKS.md) are preserved with the original concept paintings.
+
+## Inside the film
+
+| [Three gravities at 0:22](https://escher-universe.phamdinhdong02.chatgpt.site/?film=22.4&pause&clean) | [The apparent climb at 0:33](https://escher-universe.phamdinhdong02.chatgpt.site/?film=33.4&pause&clean) |
 | --- | --- |
-| Space or K | Play or pause |
-| R | Reverse playback |
-| Left or right arrow | Move three seconds, or a fifth of a second with Shift |
-| 1–5 | Jump to a chapter |
-| D / S | Draw / save the print |
-| M | Toggle sound |
-| H | Hide or show the controls |
-| F / I | Fullscreen or focused view / help |
+| [![Walkers on perpendicular treads](docs/gravity.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=22.4&pause&clean) | [![The zigzag aqueduct powers a brass wheel](docs/tide.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=33.4&pause&clean) |
+| [A six-legged close-up at 0:51](https://escher-universe.phamdinhdong02.chatgpt.site/?film=50.84&pause&clean) | [The reflected rotunda at 1:03](https://escher-universe.phamdinhdong02.chatgpt.site/?film=62.9&pause&clean) |
+| [![A jointed copper ant on a metal lattice](docs/ant.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=50.84&pause&clean) | [![The printmaker reflected in a silver sphere](docs/mirror.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?film=62.9&pause&clean) |
 
-Use a browser with WebGL 2. Sound starts muted. Reduced motion starts the scene paused. The three sound effects and both typefaces are packaged with the game.
+Every image here is a frame from the Three.js renderer. The links open the live scene at that instant. Tap the image in the player or press **H** to bring back the controls.
 
-## Look closer
-
-The links below open the live renderer paused at the indicated moment. Press play to continue.
-
-| Time | Detail |
-| --- | --- |
-| [0:08](https://escher-universe.phamdinhdong02.chatgpt.site/?at=8.07) | Follow the silver bubble over the depth change in the ink channel. |
-| [0:26](https://escher-universe.phamdinhdong02.chatgpt.site/?at=26.35) | Watch both pairs of shoes as the printers exchange one sheet. Run it backward. |
-| [0:38](https://escher-universe.phamdinhdong02.chatgpt.site/?at=38) → [0:54](https://escher-universe.phamdinhdong02.chatgpt.site/?at=54) | Find the chip in the stone and follow the copper plate around all four flights. |
-| [1:04](https://escher-universe.phamdinhdong02.chatgpt.site/?at=64.19) | Trace the arch from the print into the stonework on the right. |
-| [1:09](https://escher-universe.phamdinhdong02.chatgpt.site/?at=68.93) | Look for another printer holding a smaller copy of the same print. |
-| [Next lap](https://escher-universe.phamdinhdong02.chatgpt.site/?at=84.78) | See the distant painter demonstrate the default stroke. Play through the seam in one visit to see your own. |
-
-[![Two printers on perpendicular floors exchanging the marked page.](docs/handoff.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?at=26.35)
+- [The stairs](src/dream/walk.ts) give each traveler a local up direction. A riser for one pair of feet is a tread for another.
+- [The aqueduct](src/dream/course.ts) loses height in its own gravity frame on every run. A view-dependent shear makes the end share a sightline with the start of the waterfall.
+- [The Möbius lattice](src/dream/knot.ts) turns its surface normal through half a revolution each lap. The six legs and [the riding camera](src/dream/voyage.ts) use the same moving frame.
+- [The convex mirror](src/dream/mirror.ts) reflects a room built behind the eye. [The twin portraits](src/dream/coil.ts) share a continuous strip, and the globe between them uses a second render of the city.
+- [The lens](src/dream/film.ts) combines two cameras during each crossing and adds depth of field, bloom, a subtle vignette and periodic grain.
 
 ## Run locally
 
-Use Node.js 22.13 or later in the 22.x line, or Node.js 24, and npm.
+Use Node.js 22.13 or later in the 22.x line, or Node.js 24, with npm and a browser that supports WebGL 2.
 
 ```sh
 npm ci
+npm test
+npm run build
 npm run dev
 ```
 
-Open the URL Vite prints. To test and preview a release, run
+Open the local URL Vite prints. The production build works from a single `dist/index.html`, including shaders, audio, textures and fonts. The JPEGs in `dist` are separate preview images for sharing links. Run `npm run preview` to check the compiled version.
 
-```sh
-npm test
-npm run build
-npm run preview
-```
-
-The interactive build is a self-contained `dist/index.html`. Open it locally or serve the `dist` directory on a static host. The separate `press-hall.jpg` supplies the social preview.
-
-### Repeat the visual checks
-
-With the development server running, open these local routes.
-
-- [Frame comparison](http://127.0.0.1:5173/studio.html?verify=1) reads back WebGL pixels at three sizes. It checks rewinding, the loop seam, direct seeks, the signature, the drawing ray, print export and WebGL errors.
-- [Contact sheet](http://127.0.0.1:5173/studio.html?cols=3&w=960&h=540&times=0,8,16,26,34,38,54,56,64,69,74,84) renders selected times. Each frame opens its shot in the player.
-- [Performance sample](http://127.0.0.1:5173/studio.html?benchmark=1&w=1280&h=720&times=0,6,16,26,38,56,64,69,83) measures frame intervals, triangle counts and draw calls on the current device.
-
-These diagnostics stay out of the production build.
-
-[![The over-the-shoulder view of the finished impression and a second printer inside it.](docs/the-impression.jpg)](https://escher-universe.phamdinhdong02.chatgpt.site/?at=64.19)
-
-## Construction
-
-The architecture, figures, machinery and paper are procedural Three.js meshes. A single reversible clock controls the camera, ragged paper, articulated hands and feet, flywheel, ink, falling sheets and replay. An off-axis lens preserves impossible joins. The staged viewpoints are part of the illusions, so dragging changes time along the choreographed path.
-
-| Source | Purpose |
-| --- | --- |
-| [Direction](src/direction.ts) and [player](src/player.ts) | Camera choreography, chapter boundaries, timing, drawing and replay |
-| [Stairs](src/stairs.ts) and [ink](src/ink.ts) | Rising steps and descending channels whose endpoints share sightlines |
-| [Handoff](src/handoff.ts) and [portrait](src/portrait.ts) | Two local gravity frames, a common sheet and articulated printers |
-| [Impression](src/impression.ts) and [edition](src/edition.ts) | Three nested render targets, alignment at the edge and local PNG export |
-| [Surface shader](src/ground.ts) and [finishing pass](src/finish.ts) | Directional hatching, paper grain, wet reflections, shadows and depth outlines |
-| [Audio](src/audio.ts) | Reversible stereo recordings, positional sound and paper cues |
+The development server also has a [WebGL frame check](http://127.0.0.1:5173/atelier.html?verify=1), a [film contact sheet](http://127.0.0.1:5173/atelier.html?sheet=film&cols=6&rows=6) and a [two-lap camera study](http://127.0.0.1:5173/atelier.html?sheet=ride&cols=6&rows=5). Choose any thumbnail to inspect its frame. The diagnostics stay out of the production bundle.
 
 ## Art and sound
 
-The four spatial ideas come from M. C. Escher’s *Waterfall*, *Relativity*, *Ascending and Descending* and *Print Gallery*. The printworks is an original scene. The [ImageGen concept frames and prompts](concepts/escher-universe/PROMPTS.md) guided an iterative Three.js implementation. The images in this README are actual WebGL renders. The concept paintings are excluded from the player.
+The original world draws on spatial ideas from M. C. Escher’s *Relativity*, *Ascending and Descending*, *Waterfall*, *Möbius Strip II*, *Hand with Reflecting Sphere*, *Bond of Union* and *Print Gallery*. The sculptures, architecture, machinery and inhabitants are modeled in code. ImageGen supplied the [sky, stone and island textures](concepts/dreamer/PALETTE.md).
 
-The mechanical press, flowing ink and paper effects were generated for this project with Sound, edited into local clips and mixed with Web Audio. Typography uses Lora and Be Vietnam Pro via Fontsource. The built HTML includes the Three.js and font licenses.
+The instrumental score was generated for the film with Sound, then level-adjusted, faded and encoded for local playback. Web Audio keeps it in time when you scrub or reverse. Typography uses Lora and Be Vietnam Pro through Fontsource. The release includes font and Three.js licenses.
+
+This project was built through multiple iterations in Codex. The [single English prompt](concepts/dreamer/PROMPT.txt) consolidates the final creative direction for anyone who wants to remake it.

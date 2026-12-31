@@ -3,24 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#101419" />
+    <meta name="theme-color" content="#050e18" />
     <meta
       name="description"
-      content="Draw a mark in gold, then turn back time in a city that prints itself. An interactive, impossible printworks in Three.js."
+      content="Orbit an impossible city. Follow a drop of water uphill, change gravity and step through a mirror into a second universe."
     />
     <meta property="og:title" content="Escher Universe" />
     <meta
       property="og:description"
-      content="One gold stroke. Three directions of gravity. An 80-second journey through a city that prints itself."
+      content="Explore seven views of an impossible world, or watch the 96-second film. A Three.js tribute to M. C. Escher."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://escher-universe.phamdinhdong02.chatgpt.site/press-hall.jpg"
-    />
+    <meta property="og:image" content="https://escher-universe.phamdinhdong02.chatgpt.site/dreamer.jpg" />
     <meta
       property="og:image:alt"
-      content="The impossible print hall with its looping staircase, flywheel and engraved paper."
+      content="A sleeping face carved into a city of stairways, a silver globe and a Möbius strip above the clouds."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Escher Universe</title>
@@ -73,10 +70,153 @@
         <symbol id="backIcon" viewBox="0 0 24 24"><path d="m12 6-8 6 8 6zm9 0-8 6 8 6z" /></symbol>
         <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
         <symbol id="ticksIcon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16" /></symbol>
+        <symbol id="eyeOffIcon" viewBox="0 0 24 24">
+          <path
+            d="m3 3 18 18M9 5.7C10 5.3 11 5 12 5c6.1 0 9.9 7 9.9 7s-1.1 2.2-3.2 4.2M15 18.5c-1 .4-2 .5-3 .5C6.3 19 2 12 2 12s1.2-2.4 3.4-4.5M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"
+          />
+        </symbol>
+        <symbol id="cameraIcon" viewBox="0 0 24 24">
+          <path
+            d="M3.7 6.8h3.1l1.9-3h6.6l1.9 3h3.1c1 0 1.7.7 1.7 1.7v10.1c0 .9-.7 1.7-1.7 1.7H3.7c-1 0-1.7-.8-1.7-1.7V8.5c0-1 .7-1.7 1.7-1.7Z"
+          />
+          <circle cx="12" cy="13" r="4.2" />
+        </symbol>
+        <symbol id="upIcon" viewBox="0 0 24 24"><path d="m5.5 15 6.5-6.5 6.5 6.5" /></symbol>
+        <symbol id="prevScene" viewBox="0 0 24 24"><path d="m14.8 5.5-6.5 6.5 6.5 6.5" /></symbol>
+        <symbol id="nextScene" viewBox="0 0 24 24"><path d="m9.2 5.5 6.5 6.5-6.5 6.5" /></symbol>
+        <symbol id="aimIcon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="2.4" />
+          <path d="M12 1.5V6m0 12v4.5M1.5 12H6m12 0h4.5" />
+        </symbol>
+        <symbol id="detailIcon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.6" />
+          <path
+            d="M12 6.4c.38 3.6 2.1 5.3 5.6 5.6-3.6.3-5.2 2-5.6 5.6-.4-3.6-2-5.3-5.6-5.6Z"
+            fill="currentColor"
+            stroke-width=".65"
+          />
+        </symbol>
       </defs>
     </svg>
     <noscript>Enable JavaScript to play Escher Universe.</noscript>
-    <main id="theatre">
+    <main id="cosmos" aria-label="Escher Universe">
+      <canvas
+        id="observatory"
+        aria-label="A city carved into a sleeping face. Drag to orbit, zoom with the wheel or choose a scene below."
+        tabindex="0"
+      ></canvas>
+      <div id="morning">
+        <img src="/src/seal.svg?inline" width="54" height="54" alt="" /><span>Escher Universe</span><i></i>
+      </div>
+      <div class="shade hud"></div>
+      <div id="skybar" class="hud" role="banner">
+        <button id="skyHome" aria-label="Return to the Dreamer" title="Return to the Dreamer (Home)">
+          <img src="/src/seal.svg?inline" width="36" height="36" alt="" />Escher Universe
+        </button>
+        <div class="topTools">
+          <button id="holdTime" aria-label="Pause motion" title="Pause motion (P)">
+            <svg><use href="#pauseIcon" /></svg>
+          </button>
+          <button id="score" aria-label="Turn sound on" title="Turn sound on (M)">
+            <svg><use href="#muteIcon" /></svg>
+          </button>
+          <button id="photo" aria-label="Save frame" title="Save frame (S)">
+            <svg><use href="#cameraIcon" /></svg>
+          </button>
+          <button id="disappear" aria-label="Hide controls" title="Hide controls (H)">
+            <svg><use href="#eyeOffIcon" /></svg>
+          </button>
+          <button id="widen" aria-label="Full screen" title="Full screen (F)">
+            <svg><use href="#expandIcon" /></svg>
+          </button>
+          <button id="learn" aria-label="Open guide" title="Open guide (?)">
+            <svg><use href="#infoIcon" /></svg>
+          </button>
+        </div>
+      </div>
+      <span id="cursorNote" aria-hidden="true" hidden></span>
+      <div id="caption" role="status"></div>
+      <div id="compass" class="hud">
+        <button id="listToggle" aria-expanded="false" aria-controls="directory" title="Choose a scene">
+          <span class="sceneCount"><b id="ord">01</b><i></i>07</span>
+          <span class="sceneLine"
+            ><span id="chapterName">The Dreamer</span><svg><use href="#upIcon" /></svg
+          ></span>
+        </button>
+        <nav id="directory" aria-label="Choose a scene" hidden></nav>
+        <div id="exploreTools">
+          <button id="feature" hidden>
+            <svg><use href="#detailIcon" /></svg><span></span>
+          </button>
+          <button id="filmStart" aria-label="Play film" title="Play the 96-second film (Space)">
+            <svg><use href="#playIcon" /></svg>Play film<span>1:36</span>
+          </button>
+        </div>
+        <div id="navigator">
+          <div id="gestures">Drag to orbit<br />Select a detail</div>
+          <button id="recenter" aria-label="Recenter view" title="Recenter view (Home)" hidden>
+            <svg><use href="#aimIcon" /></svg>
+          </button>
+          <button id="prior" aria-label="Previous scene" title="Previous scene (←)">
+            <svg><use href="#prevScene" /></svg>
+          </button>
+          <button id="ahead" aria-label="Next scene" title="Next scene (→)">
+            <svg><use href="#nextScene" /></svg>
+          </button>
+        </div>
+        <div id="filmTools" hidden>
+          <button id="cinemaPlay" aria-label="Pause film" title="Pause film (Space)">
+            <svg><use href="#pauseIcon" /></svg>
+          </button>
+          <button id="reverseTime" aria-label="Reverse film" title="Reverse film (R)">
+            <svg><use href="#backIcon" /></svg>
+          </button>
+          <div id="cueBox">
+            <div id="cueTrack" aria-hidden="true"></div>
+            <input type="range" id="cue" aria-label="Film position" min="0" max="96" value="0" step=".01" />
+          </div>
+          <span id="timecode">0:00</span>
+          <button id="leaveFilm">
+            Explore<svg><use href="#closeIcon" /></svg>
+          </button>
+        </div>
+      </div>
+      <dialog id="skyGuide" aria-labelledby="guideTitle">
+        <button id="guideClose" aria-label="Close guide" title="Close guide">
+          <svg><use href="#closeIcon" /></svg>
+        </button>
+        <img src="/src/seal.svg?inline" width="39" height="39" alt="" />
+        <h2 id="guideTitle">Escher Universe</h2>
+        <p class="intro">A city sleeps inside a face. A second sky waits in the palm of its hand.</p>
+        <div class="guide">
+          <p>
+            <strong>Explore</strong> Drag to orbit. Scroll or pinch to zoom. Shift-drag or use two fingers
+            to pan. Select a detail to move closer.
+          </p>
+          <p>
+            <strong>Change gravity</strong> Visit the stairs and turn the scene. Follow a drop at the mill
+            or ride with an ant around the loop.
+          </p>
+          <p>
+            <strong>Enter the mirror</strong> Select the silver sphere, then enter the smaller one in the
+            reflection. Find the city between the two faces to return.
+          </p>
+        </div>
+        <p class="keys">
+          <kbd>Space</kbd> Film &nbsp; <kbd>R</kbd> Reverse &nbsp; <kbd>1–7</kbd> Scenes &nbsp;
+          <kbd>H</kbd> Hide controls<br />
+          <kbd>M</kbd> Sound &nbsp; <kbd>S</kbd> Save frame &nbsp; <kbd>P</kbd> Freeze &nbsp;
+          <kbd>Home</kbd> Reset
+        </p>
+        <p class="note">An original Three.js world inspired by the work of M. C. Escher.</p>
+        <a href="?press" id="openPress"
+          >Visit the original Printworks <svg><use href="#nextScene" /></svg
+        ></a>
+      </dialog>
+      <p id="webglStatus" role="status" hidden></p>
+    </main>
+    <main id="theatre" hidden>
       <div id="art">
         <canvas
           id="hall"
@@ -90,7 +230,7 @@
       <header class="chrome">
         <div class="brand">
           <img src="/src/seal.svg?inline" alt="" width="36" height="36" />
-          <h1>Escher Universe</h1>
+          <h1><a id="leavePress" href="?" title="Return to the Dreamer">Escher Universe</a></h1>
         </div>
         <div class="tools">
           <button
@@ -188,6 +328,7 @@
         <kbd>1–5</kbd> Chapters<br /><kbd>D</kbd> Draw <kbd>S</kbd> Save <kbd>H</kbd> Hide controls
       </p>
       <p class="note">
+        <a class="dreamLink" href="?">Return to the Dreamer →</a><br /><br />
         An original Three.js scene inspired by the spatial puzzles of M. C. Escher’s <em>Waterfall</em>,
         <em>Relativity</em>, <em>Ascending and Descending</em> and <em>Print Gallery</em>.
       </p>

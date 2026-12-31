@@ -1,0 +1,809 @@
+#cosmos {
+  --light: #fff4df;
+  --accent: #f2c887;
+  --pale: #d1dbe0;
+  --night: rgba(4, 13, 22, 0.88);
+  --margin: clamp(22px, 3.4vw, 74px);
+  --bottom: clamp(23px, 4.35vh, 60px);
+  --ui-stroke: rgba(244, 231, 208, 0.38);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #04101a;
+  color: var(--light);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#leavePress {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.dreamLink {
+  color: var(--gold);
+}
+#observatory,
+#morning,
+.shade,
+#webglStatus {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#morning,
+#webglStatus {
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font: 400 32px/1.1 var(--serif);
+  background: radial-gradient(ellipse at 50% 50%, #132c3d, #030e18 64%);
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+#morning i {
+  height: 1px;
+  width: 92px;
+  overflow: hidden;
+}
+#morning i::before {
+  content: '';
+  display: block;
+  width: 66%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: traverse 1.25s infinite;
+}
+@keyframes traverse {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(180%);
+  }
+}
+#morning.awake {
+  opacity: 0;
+}
+#webglStatus {
+  font:
+    400 16px/1.65 'Be Vietnam Pro',
+    system-ui,
+    sans-serif;
+  text-align: center;
+  padding: 12vw;
+  margin: 0;
+  z-index: 9;
+  pointer-events: auto;
+}
+#observatory {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+#observatory.peek {
+  cursor: pointer;
+}
+#observatory.turn {
+  cursor: grabbing;
+}
+#cosmos.quiet #observatory {
+  cursor: none;
+}
+.shade {
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 8, 15, 0.72),
+    rgba(1, 7, 15, 0.02) 17%,
+    transparent 29%,
+    transparent 72%,
+    rgba(1, 8, 15, 0.23) 82%,
+    rgba(1, 8, 15, 0.93)
+  );
+}
+#skybar,
+#compass {
+  position: absolute;
+  left: max(env(safe-area-inset-left), var(--margin));
+  right: max(env(safe-area-inset-right), var(--margin));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  pointer-events: none;
+}
+#skybar {
+  top: max(env(safe-area-inset-top), clamp(16px, 3.3vh, 52px));
+}
+#compass {
+  bottom: max(env(safe-area-inset-bottom), var(--bottom));
+  align-items: flex-end;
+}
+#cosmos :is(button, a, input, nav) {
+  pointer-events: auto;
+}
+.hud {
+  transition: opacity 0.38s;
+}
+.quiet .hud,
+.quiet #cursorNote {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.42s,
+    visibility 0.42s;
+}
+#cosmos.quiet :is(.hud button, .hud input, .hud nav) {
+  pointer-events: none;
+}
+#cosmos button {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 7px #000a;
+}
+#cosmos svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.5;
+}
+#cosmos button:hover {
+  color: var(--accent);
+}
+#skyHome {
+  gap: 13px;
+  font: 500 clamp(21px, 1.85vw, 32px)/1.08 var(--serif);
+  letter-spacing: -0.038em;
+}
+#skyHome img {
+  width: clamp(31px, 2.65vw, 48px);
+  height: auto;
+}
+#skybar .topTools,
+#navigator,
+#exploreTools,
+#filmTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#skybar .topTools {
+  gap: clamp(1px, 0.7vw, 14px);
+  margin-right: -9px;
+}
+#skybar .topTools button,
+#navigator button,
+#filmTools button,
+#guideClose {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  transition:
+    color 0.22s,
+    background-color 0.22s,
+    border-color 0.22s;
+}
+#skybar .topTools button:hover,
+#navigator button:hover,
+#filmTools button:hover,
+#guideClose:hover {
+  background-color: #ffe1a61a;
+}
+#cosmos #score[aria-pressed='true'],
+#cosmos #reverseTime[aria-pressed='true'] {
+  color: var(--accent);
+}
+#listToggle {
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start !important;
+  text-align: left;
+  flex-shrink: 0;
+}
+.sceneCount,
+.sceneLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sceneCount {
+  color: var(--pale);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.sceneCount b {
+  color: var(--accent);
+  font-weight: 500;
+}
+.sceneCount i {
+  height: 1px;
+  width: 43px;
+  background: #efc78da8;
+}
+.sceneLine {
+  font: 400 clamp(25px, 2.4vw, 44px)/1.08 var(--serif);
+  letter-spacing: -0.046em;
+  gap: 0.45em;
+}
+#listToggle svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  transition: transform 0.25s;
+}
+#listToggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+#exploreTools {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  gap: 12px;
+}
+#exploreTools button,
+#navigator button {
+  border: 1px solid var(--ui-stroke);
+  background-color: #04101b63;
+  backdrop-filter: blur(12px);
+}
+#exploreTools button {
+  border-radius: 42px;
+  padding: 0 20px;
+  height: 48px;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0.012em;
+  font-weight: 500;
+}
+#exploreTools #filmStart {
+  color: #fff1d2;
+  border: 1px solid #f6ca88c7;
+}
+#filmStart svg {
+  color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+#filmStart span {
+  padding-left: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #e7d6bb;
+  border-left: 1px solid #debd854f;
+  font-variant-numeric: tabular-nums;
+}
+#exploreTools button:hover,
+#navigator button:hover {
+  background-color: #72572fc4;
+  border-color: #f7dba5;
+}
+#exploreTools #feature {
+  color: #ffdfaa;
+  background-color: #271e15ac;
+  border-color: #efc184ad;
+}
+#exploreTools #feature:hover {
+  background-color: #705229d1;
+}
+#exploreTools #feature:not([hidden]) + #filmStart span {
+  display: none;
+}
+#navigator {
+  gap: 11px;
+}
+#navigator button {
+  width: 44px;
+  height: 44px;
+}
+#gestures {
+  font-size: 12px;
+  text-align: right;
+  line-height: 1.6;
+  color: #e2e8e5;
+  margin-right: 12px;
+  text-shadow: 0 1px 5px #08121b;
+}
+#gestures.touch {
+  font-size: 0;
+}
+#gestures.touch::after {
+  content: 'Drag to orbit';
+  font-size: 12px;
+}
+#directory {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 14px);
+  padding: 9px;
+  display: grid;
+  width: min(305px, 92vw);
+  max-height: calc(100dvh - 178px);
+  overflow-y: auto;
+  border: 1px solid #bea67c55;
+  border-radius: 18px;
+  background: rgba(7, 17, 28, 0.91);
+  box-shadow: 0 20px 60px #0006;
+  backdrop-filter: blur(21px);
+  z-index: 4;
+}
+#directory button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 19px;
+  font-size: 15px;
+  min-height: 47px;
+  border-radius: 11px;
+  padding: 0 18px;
+  text-align: left;
+}
+#directory button b {
+  color: #d5c19c;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+#directory button:hover,
+#directory button[aria-current='true'] {
+  background: #ffedbd14;
+  color: var(--accent);
+}
+#directory button[aria-current='true']::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  opacity: 0.82;
+  margin-left: auto;
+  background: currentColor;
+}
+#cursorNote,
+#caption {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  border: 1px solid #bda77a59;
+  padding: 7px 14px;
+  border-radius: 24px;
+  font-size: 13px;
+  background: var(--night);
+  color: #ffedcc;
+  backdrop-filter: blur(11px);
+}
+#cursorNote::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  transform: translateY(-2px) rotate(45deg);
+  background: var(--accent);
+  margin-right: 9px;
+}
+#caption {
+  left: 50%;
+  bottom: calc(var(--bottom) + 96px);
+  transform: translateX(-50%);
+  max-width: 80%;
+  text-align: center;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+#caption:empty {
+  opacity: 0;
+}
+#compass.film {
+  align-items: center;
+  gap: 46px;
+}
+.film #listToggle {
+  width: clamp(174px, 18vw, 348px);
+}
+.film .sceneLine {
+  font-size: clamp(18px, 1.7vw, 31px);
+}
+#filmTools {
+  min-width: 0;
+  flex: 1;
+  gap: 6px;
+}
+#filmTools button {
+  flex-shrink: 0;
+}
+#filmTools #cinemaPlay {
+  background-color: var(--light);
+  color: #06141e;
+}
+#filmTools #cinemaPlay:hover {
+  background-color: var(--accent);
+}
+#filmTools #leaveFilm {
+  flex-direction: row-reverse;
+  width: auto;
+  gap: 7px;
+  padding: 0 0 0 8px;
+  font-size: 14px;
+  border-radius: 5px;
+  margin-left: 11px;
+}
+#filmTools #leaveFilm:hover {
+  background: none;
+  color: var(--accent);
+}
+#timecode {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+#cueBox {
+  position: relative;
+  height: 42px;
+  flex: 1;
+  margin: 0 15px;
+}
+#cueTrack {
+  height: 2px;
+  position: absolute;
+  inset: 50% 0 auto;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0% var(--elapsed, 0%),
+    #cfdae04f var(--elapsed, 0%) 100%
+  );
+}
+#cueTrack i,
+#cueTrack::after {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 6px;
+  height: 6px;
+  background: #eeead4;
+  box-shadow: 0 0 4px #132734;
+}
+#cueTrack::after {
+  content: '';
+  left: var(--elapsed, 0%);
+  border-radius: 50%;
+  background: #ffe5ac;
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 15px #e7ac42a1;
+}
+#cue {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  margin: 0;
+  touch-action: none;
+}
+#cueBox:focus-within {
+  outline: 1px solid #e7cb8ba8;
+  outline-offset: 4px;
+}
+#guideClose {
+  position: absolute;
+  right: 17px;
+  top: 19px;
+}
+#skyGuide {
+  width: min(93vw, 32rem);
+  background: linear-gradient(148deg, #122635, #060e17 80%);
+  border-color: #b9c7c739;
+}
+#skyGuide .guide p {
+  font-size: 14px;
+}
+#openPress {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+#openPress:hover {
+  color: #fff;
+}
+#openPress svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 1210px) {
+  #exploreTools button {
+    font-size: 13px;
+    height: 44px;
+    padding: 0 16px;
+    gap: 8px;
+  }
+  #cosmos #navigator {
+    gap: 7px;
+  }
+  #navigator button {
+    width: 39px;
+    height: 39px;
+  }
+  #exploreTools:has(#feature:not([hidden])) + #navigator #gestures {
+    display: none;
+  }
+}
+@media (max-width: 990px) {
+  #exploreTools #feature:not([hidden]) + #filmStart {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    padding: 0;
+  }
+  #navigator #gestures {
+    display: none;
+  }
+  #cosmos #skybar .topTools {
+    gap: 0;
+  }
+  #cosmos #compass.film {
+    gap: 21px;
+  }
+  #listToggle .sceneLine {
+    font-size: 23px;
+  }
+  .film #listToggle .sceneLine {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 660px) {
+  #cosmos {
+    --margin: 19px;
+    --bottom: 20px;
+  }
+  #cosmos #skyHome {
+    font-size: 19px;
+    gap: 9px;
+  }
+  #skyHome img {
+    width: 28px;
+  }
+  #skybar .topTools button {
+    height: 38px;
+    width: 36px;
+  }
+  #skybar .topTools button svg {
+    width: 19px;
+    height: 19px;
+  }
+  #skybar .topTools {
+    margin-right: -5px;
+  }
+  #skybar {
+    gap: 2px;
+    top: calc(12px + env(safe-area-inset-top));
+  }
+  #skybar #widen {
+    display: none;
+  }
+  #compass {
+    bottom: calc(var(--bottom) + env(safe-area-inset-bottom));
+    align-items: center;
+    gap: 8px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 17px;
+  }
+  #exploreTools {
+    position: static;
+    transform: none;
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  #navigator {
+    justify-self: end;
+  }
+  #exploreTools #feature:not([hidden]) + #filmStart {
+    font-size: 14px;
+    width: auto;
+    padding: 0 16px;
+    gap: 6px;
+  }
+  #navigator button {
+    width: 37px;
+    height: 37px;
+  }
+  #listToggle .sceneLine {
+    font-size: clamp(18px, 5.5vw, 26px);
+    gap: 0.33em;
+    white-space: nowrap;
+  }
+  #listToggle {
+    gap: 4px;
+  }
+  #directory {
+    bottom: calc(100% + 9px);
+    max-height: calc(100dvh - 225px);
+  }
+  #caption {
+    bottom: calc(var(--bottom) + 139px);
+    font-size: 12px;
+  }
+  #compass.film {
+    grid-template-columns: 1fr auto;
+    gap: 10px !important;
+  }
+  #filmTools {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 0;
+  }
+  #filmTools #leaveFilm {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 13px;
+  }
+  #filmTools #timecode {
+    font-size: 11px;
+  }
+  #cueBox {
+    margin: 0 15px 0 9px;
+  }
+  #filmTools button {
+    height: 38px;
+    width: 38px;
+  }
+  #skyGuide {
+    padding: 23px;
+  }
+  #skyGuide .intro {
+    font-size: 16px;
+  }
+  #skyGuide .guide p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 414px) {
+  #cosmos #skyHome {
+    font-size: 17px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  #skyHome img {
+    width: 25px;
+  }
+  #cosmos #skybar .topTools {
+    gap: 0;
+  }
+}
+@media (max-width: 374px) {
+  #skybar .topTools button {
+    width: 32px;
+  }
+  #cosmos {
+    --margin: 15px;
+  }
+  #compass #navigator {
+    gap: 4px;
+  }
+  #navigator button {
+    width: 33px;
+    height: 33px;
+  }
+  #listToggle .sceneLine {
+    font-size: 17px;
+  }
+  #exploreTools #feature:not([hidden]) + #filmStart {
+    font-size: 0;
+    gap: 0;
+    width: 43px;
+    padding: 0;
+  }
+}
+@media (max-height: 539px) and (orientation: landscape) {
+  #cosmos {
+    --margin: 20px;
+    --bottom: 14px;
+  }
+  #skybar {
+    top: calc(9px + env(safe-area-inset-top));
+  }
+  #skybar #skyHome {
+    font-size: 18px;
+    gap: 8px;
+  }
+  #skyHome img {
+    width: 25px;
+  }
+  #skybar .topTools button,
+  #cosmos #navigator button,
+  #filmTools button {
+    width: 36px;
+    height: 36px;
+  }
+  #cosmos #skybar svg {
+    width: 18px;
+    height: 18px;
+  }
+  #compass {
+    display: flex;
+    gap: 6px;
+  }
+  #listToggle {
+    gap: 3px;
+    width: auto;
+  }
+  #compass #listToggle .sceneLine {
+    font-size: 18px;
+  }
+  #listToggle .sceneCount {
+    font-size: 10px;
+  }
+  #exploreTools {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 8px;
+  }
+  #exploreTools button {
+    height: 38px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  #exploreTools #feature:not([hidden]) + #filmStart {
+    width: 38px;
+  }
+  #directory {
+    max-height: calc(100dvh - 100px);
+  }
+  #directory button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  #gestures {
+    display: none;
+  }
+  #caption {
+    bottom: 78px;
+  }
+  #filmTools #leaveFilm {
+    width: auto;
+    padding: 0;
+    position: static;
+    font-size: 0;
+    gap: 0;
+    margin: 0 0 0 7px;
+  }
+  #compass.film #listToggle {
+    width: 160px;
+    flex-shrink: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cosmos *,
+  #cosmos ::before,
+  #cosmos ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 340px) {
+  #cosmos #skybar #skyHome {
+    font-size: 15px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  #skyHome img {
+    width: 22px;
+  }
+}

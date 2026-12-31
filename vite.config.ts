@@ -15,6 +15,11 @@ export default defineConfig({
       generateBundle() {
         this.emitFile({
           type: 'asset',
+          fileName: 'dreamer.jpg',
+          source: readFileSync('docs/dreamer.jpg'),
+        })
+        this.emitFile({
+          type: 'asset',
           fileName: 'press-hall.jpg',
           source: readFileSync('docs/press-hall.jpg'),
         })
